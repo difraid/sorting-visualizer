@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Визуализация сортировок</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: white;
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: black;
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 2px solid #ffd93d;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            color: #ededed;
+        }
+
+        .main-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .controls-panel {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            background: black;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 0.85rem;
+            color: #ffffff;
+        }
+
+        .control-group input[type="range"] {
+            width: 150px;
+            accent-color: #ffd93d;
+            cursor: pointer;
+        }
+
+        .btn {
+            padding: 9px 22px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .btn-generate {
+            background: #ffd93d;
+            color: black;
+        }
+
+        .btn-reset {
+            background: #ffd93d;
+            color: black;
+        }
+
+        .btn-pause {
+            background: #ffd93d;
+            color: black;
+        }
+
+        .btn-generate:hover {
+            background: white;
+            color: black;
+        }
+        
+         .btn-reset:hover {
+            background: white;
+            color: black;
+        }
+
+         .btn-pause:hover {
+            background: white;
+            color: black;
+        }
+
+        .algorithms-panel {
+            display: flex;
+            gap: 21px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .alg-btn {
+            padding: 10px 20px;
+            background: black;
+            color: #ffffff;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .alg-btn:hover {
+            background: white;
+            color: black;
+        }
+
+        .info-panel {
+            background: black;
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin-bottom: 12px;
+            border-left: 6px solid #ffd93d;
+            min-height: 80px;
+        }
+
+        .info-placeholder {
+            color: #ffffff;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .info-left h2 {
+            color: #ffd93d;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .info-left p {
+            font-size: 0.85rem;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .info-right {
+            background: rgb(21, 21, 21);
+            border-radius: 8px;
+            padding: 14px;
+        }
+
+        .info-right h3 {
+            color: #ffd93d;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .complexity-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 0.1px solid #ffd93d;
+            font-size: 0.85rem;
+        }
+
+        .complexity-label {
+            color: #ffffff;
+        }
+
+        .complexity-value {
+            color: #ff3737;
+            font-weight: bold;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+
+        .complexity-value.green {
+            color: #51ca61;
+        }
+
+        .counters {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            padding: 8px;
+            background: black;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            color: #ffffff;
+        }
+
+        .counters b {
+            color: #ffd93d;
+        }
+
+        .visualization-container {
+            background: black;
+            border-radius: 10px;
+            padding: 20px 20px 10px 20px;
+            margin-bottom: 15px;
+            height: 320px;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .bars-container {
+            display: flex;
+            align-items: flex-end;
+            width: 100%;
+            height: 100%;
+            gap: 2px;
+        }
+
+        .bar {
+            flex: 1;
+            border-radius: 2px 2px 0 0;
+            min-width: 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Визуализация алгоритмов сортировки</h1>
+    </header>
+
+    <div class="main-container">
+        <div class="controls-panel">
+            <div class="control-group">
+                <label>Размер массива: <span id="sizeValue">30</span></label>
+                <input type="range" id="arraySize" min="10" max="80" value="30">
+            </div>
+            <div class="control-group">
+                <label>Скорость: <span id="speedValue">5</span></label>
+                <input type="range" id="speed" min="1" max="10" value="5">
+            </div>            
+            <button id="pauseBtn" class="btn btn-pause">⏸ Пауза</button>
+            <button id="generateBtn" class="btn btn-generate">Новый массив</button>
+            <button id="resetBtn" class="btn btn-reset">Вернуть исходный</button>
+        </div>
+
+        <div class="algorithms-panel">
+            <button class="alg-btn" data-alg="selection">Выбором</button>
+            <button class="alg-btn" data-alg="stupid">Глупая</button>
+            <button class="alg-btn" data-alg="gnome">Гномья</button>
+            <button class="alg-btn" data-alg="insertion">Вставками</button>
+            <button class="alg-btn" data-alg="bubble">Пузырьковая</button>  
+            <button class="alg-btn" data-alg="shaker">Шейкерная</button>
+            <button class="alg-btn" data-alg="merge">Слиянием</button>
+            <button class="alg-btn" data-alg="quick">Быстрая</button>
+
+
+        </div>
+
+        <div class="info-panel" id="infoPanel">
+            <div class="info-placeholder">Выберите алгоритм сортировки чтобы начать</div>
+        </div>
+
+        <div class="counters" id="counters" style="display:none;">
+            <span>Сравнений: <b id="compCount">0</b></span>
+            <span>Перестановок: <b id="swapCount">0</b></span>
+        </div>
+
+        <div class="visualization-container">
+            <div class="bars-container" id="barsContainer"></div>
+        </div>
+    </div>
+
+    <script src="sortmetods.js"></script>
+</body>
+
+</html>
